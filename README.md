@@ -65,8 +65,15 @@ python -m txkit run de_nb            # run one on its synthetic demo data
 ## Run the web app
 
 ```bash
-python run_web.py                    # http://127.0.0.1:8275 (local only)
+./start.sh                    # starts http://127.0.0.1:8275 in the background and opens it
+./stop.sh                     # stops it
+./app.sh status               # also: ./app.sh start | stop | restart  [--port N] [--open]
 ```
+
+The first start uses `$PYTHON`, `./.venv` or `python3` if it has the packages in `requirements-web.txt`;
+otherwise it creates `./.venv` and installs them (about a minute). The server runs in the background (log:
+`.run/web.log`); `./stop.sh` also stops one the Project Hub started from this folder. In a terminal or on Windows:
+`pip install -r requirements-web.txt` then `python run_web.py` (Ctrl-C stops it).
 
 Each tool page shows its help, a parameter form (hover the **?** for what a parameter does), the demo result, and an
 upload box for your own file. The **Count noise** page is an in-browser simulator of Poisson vs negative-binomial

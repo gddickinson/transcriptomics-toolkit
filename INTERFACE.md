@@ -10,6 +10,7 @@
 | `docs/methods.md` | Per tool: algorithm, assumptions, validation as measured, references; synthetic data description |
 | `docs/img/` | Screenshots used by the README (`scripts/screenshots.py --shots`) |
 | `run_web.py` | Start the web app on http://127.0.0.1:8275 |
+| `app.sh`, `start.sh`, `stop.sh` | Start/stop the web app in the background (`./app.sh start\|stop\|status\|restart [--port N] [--open]`; pid, port and log in `.run/`, git-ignored); first start creates `.venv` if needed |
 | `requirements-web.txt` | Pinned runtime + test dependencies (numpy, scipy, scikit-image, scikit-learn, pandas, networkx, fastapi ...) |
 | `.github/workflows/pages.yml` | Tests + static site to GitHub Pages (only when the repo is public) |
 
