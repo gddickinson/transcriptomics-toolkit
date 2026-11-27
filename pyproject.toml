@@ -1,0 +1,26 @@
+[project]
+name = "transcriptomics-toolkit"
+version = "0.1.0"
+description = "Bulk, single-cell and spatial RNA-seq analysis: normalisation, differential expression, enrichment, batch correction, clustering, marker genes, cell-type annotation, trajectories and spatial statistics."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "George Dickinson" }]
+
+[project.scripts]
+txkit = "txkit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["txkit*"]
+
+[tool.setuptools.package-data]
+"txkit.web" = ["static/*", "static/**/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
